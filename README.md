@@ -4,7 +4,9 @@ Source for Chiwun (Christian) Yang's academic homepage at [christianyang37.githu
 
 ## Content map
 
-- `_pages/about.md` — biography, research areas, publications, open-source projects, honors, education, experience, and service
+- `_pages/about.md` — biography, research areas, open-source projects, honors, education, experience, and service
+- `_papers/<slug>.md` — one record per work, shared by the homepage and the individual abstract pages
+- `_layouts/paper.html` and `_includes/paper-*.html` — bibliographic metadata, authors, paper links and BibTeX
 - `_config.yml` — site metadata and profile links
 - `_data/navigation.yml` — top navigation
 - `assets/css/main.scss` — theme imports and homepage-specific styles
@@ -20,6 +22,12 @@ bundle exec jekyll serve --livereload
 ```
 
 Then open `http://127.0.0.1:4000/`.
+
+## Adding a paper
+
+Copy a similar record in `_papers/`. Keep the filename stable when a preprint is accepted so the URL at `/papers/<slug>/` continues to work. Set `order` for the homepage, use full author names in publication order, and include the complete author-written abstract. The page is generated from front matter, with inline math delimited by dollar signs.
+
+Use the cited year or a full date in `YYYY/MM/DD` for `publication`. For arXiv preprints, use the first submission date, quote the arXiv number, and keep revision dates out of this field. Mark forthcoming work with `accepted: true`. When proceedings appear, update the same record with the official citation, DOI and pages as available. Keep the arXiv link and original submission date. External PDFs use regular links under the [Scholar inclusion guidelines](https://scholar.google.com/intl/en/scholar/inclusion.html#indexing).
 
 ## Update checklist
 

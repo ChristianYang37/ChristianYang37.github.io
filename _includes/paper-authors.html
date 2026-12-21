@@ -1,0 +1,12 @@
+{%- for author in include.paper.authors -%}
+  {%- unless forloop.first -%}
+    {%- if forloop.last -%}
+      {%- if forloop.length > 2 -%},{%- endif -%}{{ " and " }}
+    {%- else -%}
+      {{ ", " }}
+    {%- endif -%}
+  {%- endunless -%}
+  {%- if author == site.author.name -%}<strong>{%- endif -%}
+  {{- author | escape -}}{% if include.paper.equal %}*{% endif %}
+  {%- if author == site.author.name -%}</strong>{%- endif -%}
+{%- endfor -%}

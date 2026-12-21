@@ -241,6 +241,7 @@ h1:before, .anchor:before {
 
 .publication-list {
     margin-left: 0;
+    padding-left: 0;
     counter-reset: publications;
 
     li {
@@ -274,11 +275,81 @@ h1:before, .anchor:before {
     text-transform: uppercase;
 }
 
-.publication-link {
-    display: inline-block;
-    margin-left: .35rem;
-    font-size: .84em;
+.publication-title {
     font-weight: 700;
+    font-size: 1.04em;
+}
+
+.publication-authors {
+    margin-top: .2em;
+    font-size: .94em;
+}
+
+.publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25em 1.2em;
+    margin-top: .45em;
+    font-size: .87em;
+    font-weight: 700;
+
+    a { padding: .15em 0; }
+}
+
+.paper-page {
+    box-sizing: border-box;
+    max-width: 46rem;
+    padding: 1.5rem 1.2rem 4rem;
+    margin: auto;
+    color: var(--profile-ink);
+    overflow-wrap: anywhere;
+
+    a {
+        color: var(--profile-accent-dark);
+        text-underline-offset: .2em;
+    }
+
+    nav {
+        margin-bottom: 2.25rem;
+        font-size: .85em;
+    }
+
+    h1 {
+        margin: .3em 0 .5em;
+        font-size: clamp(1.6rem, 4vw, 2.1rem);
+        letter-spacing: -.025em;
+        &::before { display: none; }
+    }
+
+    h2 {
+        margin: 1.55em 0 .5em;
+        border-top: 1px solid var(--profile-line);
+        padding-top: 1em;
+        font-size: 1.2em;
+    }
+
+    .paper-note {
+        font-size: .82em;
+        color: var(--profile-muted);
+    }
+
+    .paper-abstract { line-height: 1.75; }
+    mjx-container {
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        vertical-align: middle;
+        padding: .24em 0;
+    }
+
+    pre {
+        padding: 1em;
+        white-space: pre-wrap;
+        border-radius: .5em;
+        background: var(--profile-wash);
+        color: var(--profile-ink);
+        font-size: .82em;
+    }
 }
 
 .honors-grid,

@@ -1,0 +1,17 @@
+{%- assign year = page.publication | slice: 0, 4 -%}
+{%- assign bib_title = page.title | replace: 'n^C', '$n^C$' | replace: '–', '--' | prepend: '{' | append: '}' -%}
+{%- assign surname = page.authors | first | split: " " | last | downcase -%}
+@{% if page.conference %}inproceedings{% else %}misc{% endif %}{% raw %}{{% endraw %}{{ surname }}{{ year }}{{ page.slug | remove: '-' }},
+  title = { {{- bib_title | escape -}} },
+  author = { {{- page.authors | join: " and " | escape -}} },
+  year = { {{- year -}} },{% if page.conference %}
+  booktitle = { {{- page.conference | escape -}} },{% if page.accepted %}
+  note = {To appear},{% endif %}{% if page.volume %}
+  volume = { {{- page.volume -}} },{% endif %}{% if page.issue and page.volume == nil %}
+  number = { {{- page.issue -}} },{% endif %}{% if page.firstpage %}
+  pages = { {{- page.firstpage }}--{{ page.lastpage -}} },{% endif %}{% endif %}{% if page.doi %}
+  doi = { {{- page.doi -}} },{% endif %}{% if page.arxiv and page.conference == nil %}
+  eprint = { {{- page.arxiv -}} },
+  archivePrefix = {arXiv},{% endif %}
+  url = { {%- if page.proceedings -%}{{ page.proceedings | escape }}{% elsif page.arxiv %}https://arxiv.org/abs/{{ page.arxiv }}{% elsif page.openreview %}https://openreview.net/forum?id={{ page.openreview }}{% else %}{{ page.url | absolute_url }}{% endif -%} }
+}

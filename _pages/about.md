@@ -52,102 +52,18 @@ My research combines theory and experiments to understand how modern machine lea
 
 ## Publications & Preprints
 
-<p class="section-note"><strong>*</strong> denotes equal contribution in alphabetical order where marked. For the complete and most current record, see <a href="https://scholar.google.com/citations?user=LaAT8jwAAAAJ&hl=en">Google Scholar</a>.</p>
+<p class="section-note">Select a title for the abstract and BibTeX. An asterisk (*) marks equal contribution with authors in alphabetical order. See <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a> for citations.</p>
 
+{% assign papers = site.papers | sort: 'order' %}
 <ol class="publication-list">
+  {% for paper in papers %}
   <li>
-    <span class="publication-venue">AAAI 2024</span>
-    Timothy Chu*, Zhao Song*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://ojs.aaai.org/index.php/AAAI/article/view/29741">How to Protect Copyright Data in Optimization of Large Language Models?</a>
-    <a class="publication-link" href="https://github.com/ChristianYang37/chiwun/tree/main/src/Copyright-Regression">Code</a>
+    <span class="publication-venue">{{ paper.venue | escape }}{% if paper.accepted %} · Accepted{% endif %}</span>
+    <a class="publication-title" href="{{ paper.url | relative_url }}" target="_self">{{ paper.title | escape }}</a>
+    <div class="publication-authors">{% include paper-authors.html paper=paper %}</div>
+    {% include paper-links.html paper=paper %}
   </li>
-  <li>
-    <span class="publication-venue">EMNLP 2025 · ICLR 2025 SCOPE Workshop Oral</span>
-    Yingyu Liang*, Zhenmei Shi*, Zhao Song*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://aclanthology.org/2025.emnlp-main.563/">Towards Infinite-Long Prefix in Transformer.</a>
-    <a class="publication-link" href="https://github.com/ChristianYang37/chiwun/tree/main/src/NTK-Attention">Code</a>
-  </li>
-  <li>
-    <span class="publication-venue">NeurIPS 2025</span>
-    Yang Cao*, Xiaoyu Li*, Zhao Song*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/0f12b3c36a781120c4f60e90e855868d-Abstract-Conference.html">Efficient k-Sparse Band-Limited Interpolation with Improved Approximation Ratio.</a>
-  </li>
-  <li>
-    <span class="publication-venue">ICML 2025</span>
-    Jing Xiong, Jianghan Shen, Chuanyang Zheng, Zhongwei Wan, Chenyang Zhao, <strong>Chiwun Yang</strong>, Fanghua Ye, Hongxia Yang, Lingpeng Kong, and Ngai Wong.
-    <a href="https://proceedings.mlr.press/v267/xiong25b.html">ParallelComp: Parallel Long-Context Compressor for Length Extrapolation.</a>
-    <a class="publication-link" href="https://github.com/menik1126/ParallelComp">Code</a>
-  </li>
-  <li>
-    <span class="publication-venue">CPAL 2025</span>
-    Majid Daliri*, Zhao Song*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://proceedings.mlr.press/v280/daliri25a.html">Unlock the Theory behind Scaling 1-bit Neural Networks.</a>
-  </li>
-  <li>
-    <span class="publication-venue">CPAL 2025</span>
-    Yekun Ke*, Yingyu Liang*, Zhenmei Shi*, Zhao Song*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://proceedings.mlr.press/v280/ke25a.html">Curse of Attention: A Kernel-Based Perspective for Why Transformers Fail to Generalize on Time Series Forecasting and Beyond.</a>
-  </li>
-  <li>
-    <span class="publication-venue">ICLR 2025 SLLM Workshop</span>
-    Yichuan Deng*, Zhao Song*, Jing Xiong*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://arxiv.org/abs/2404.02690">How Sparse Attention Approximates Exact Attention? Your Attention is Naturally n<sup>C</sup>-Sparse.</a>
-  </li>
-  <li>
-    <span class="publication-venue">ICLR 2025 DeLTa Workshop</span>
-    Yang Cao*, Zhao Song*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://arxiv.org/abs/2502.00500">Video Latent Flow Matching: Optimal Polynomial Projections for Video Interpolation and Extrapolation.</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2026</span>
-    <strong>Chiwun Yang</strong> and Xiaoyu Li.
-    <a href="https://arxiv.org/abs/2609.38446">What Pretraining and Midtraining Make Learnable from Rewards?</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2026</span>
-    <strong>Chiwun Yang</strong> and Xiaoyu Li.
-    <a href="https://arxiv.org/abs/2609.13500">One Spectrum, Two Resources: Data-Memory Scaling in Autoregressive Prediction</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2026</span>
-    <strong>Chiwun Yang</strong> and Xiaoyu Li.
-    <a href="https://arxiv.org/abs/2608.21541">Beyond Sparse Weights: When Is Attention Compressible?</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2026</span>
-    Xiaoyu Li and <strong>Chiwun Yang</strong>.
-    <a href="https://arxiv.org/abs/2610.18488">Recalibrating Many Questions with Few Labels: Minimax Rates and Identification Limits</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2026</span>
-    Xiaoyu Li, Zhizhou Sha, <strong>Chiwun Yang</strong>, and Dai Shi.
-    <a href="https://arxiv.org/abs/2610.12728">A Categorical Atlas of Parameter-Efficient Fine-Tuning: Cones, Orbits, and Gauges</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2026</span>
-    Xiaoyu Li, Zhizhou Sha, and <strong>Chiwun Yang</strong>.
-    <a href="https://arxiv.org/abs/2610.06653">The Birkhoff Geometry of Manifold-Constrained Hyper-Connections: Two Channels, Vertex Viscosity, and Sinkhorn as a Retraction</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2023</span>
-    Yichuan Deng*, Zhao Song*, Shenghao Xie*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://arxiv.org/abs/2310.12462">Unmasking Transformers: A Theoretical Approach to Data Recovery via Attention Weights.</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2023</span>
-    Chenyang Li*, Zhao Song*, Weixin Wang*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://arxiv.org/abs/2311.13624">A Theoretical Insight into Attack and Defense of Gradient Leakage in Transformer.</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2025</span>
-    Jiangxuan Long*, Zhao Song*, and <strong>Chiwun Yang*</strong>.
-    <a href="https://arxiv.org/abs/2503.14076">Theoretical Foundation of Flow-Based Time Series Generation: Provable Approximation, Generalization, and Efficiency.</a>
-  </li>
-  <li>
-    <span class="publication-venue">Preprint · 2025</span>
-    <strong>Chiwun Yang</strong>.
-    <a href="https://arxiv.org/abs/2512.22088">Unifying Learning Dynamics and Generalization in Transformers Scaling Law.</a>
-  </li>
+  {% endfor %}
 </ol>
 
 <span class="anchor" id="open-source"></span>
@@ -282,4 +198,4 @@ Reviewer for NeurIPS 2026 (main conference and workshop), AAAI (2026–2027), IC
   <a class="profile-button profile-button--primary" href="mailto:christiannyang37@gmail.com">christiannyang37 [at] gmail [dot] com</a>
 </section>
 
-<p class="last-updated">Last updated: October 25, 2026.</p>
+<p class="last-updated">Last updated: December 22, 2026.</p>

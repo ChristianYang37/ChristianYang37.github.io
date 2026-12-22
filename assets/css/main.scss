@@ -334,6 +334,22 @@ h1:before, .anchor:before {
     }
 
     .paper-abstract { line-height: 1.75; }
+
+    .paper-references {
+        padding-left: 2.2em;
+        font-size: .94em;
+        line-height: 1.65;
+
+        li {
+            margin-bottom: 1.1em;
+            padding-left: .35em;
+            scroll-margin-top: 1.2em;
+        }
+
+        li::marker { color: var(--profile-muted); }
+        li:target { background: var(--profile-wash); }
+    }
+
     mjx-container {
         max-width: 100%;
         overflow-x: auto;

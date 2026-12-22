@@ -7,6 +7,9 @@ publication: "2026/09/11"
 doi: "10.48550/arXiv.2609.13500"
 arxiv: "2609.13500"
 submitted: "2026/09/11"
+pdf_version: "v1"
+pdf_date: "2026-09-11"
+pdf_license: "by-nc-sa"
 abstract: >-
   How much learned memory is needed to benefit from more data? We show that the two resources
   are governed by one predictive-energy spectrum in a positive-entropy autoregressive retrieval

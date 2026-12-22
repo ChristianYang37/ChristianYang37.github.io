@@ -7,6 +7,9 @@ publication: "2026/09/29"
 doi: "10.48550/arXiv.2609.38446"
 arxiv: "2609.38446"
 submitted: "2026/09/29"
+pdf_version: "v1"
+pdf_date: "2026-09-29"
+pdf_license: "by-nc-sa"
 abstract: >-
   A reward can identify a correct answer while leaving the computation needed for new inputs
   undetermined. We study how pretraining and midtraining supply the information and computation

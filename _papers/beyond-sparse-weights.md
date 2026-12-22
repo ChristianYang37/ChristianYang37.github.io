@@ -9,6 +9,9 @@ doi: "10.48550/arXiv.2608.21541"
 arxiv: "2608.21541"
 submitted: "2026/08/21"
 openreview: "NgEDNMiReg"
+pdf_version: "v2"
+pdf_date: "2026-11-28"
+pdf_license: "by-sa"
 abstract: >-
   KV-cache compression is often justified by attention maps with a few large weights. This is
   incomplete: large weights may not contain most of the mass, omitted values can cancel, and

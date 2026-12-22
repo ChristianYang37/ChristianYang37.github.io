@@ -29,6 +29,12 @@ Copy a similar record in `_papers/`. Keep the filename stable when a preprint is
 
 Use the cited year or a full date in `YYYY/MM/DD` for `publication`. For arXiv preprints, use the first submission date, quote the arXiv number, and keep revision dates out of this field. Mark forthcoming work with `accepted: true`. When proceedings appear, update the same record with the official citation, DOI and pages as available. Keep the arXiv link and original submission date. External PDFs use regular links under the [Scholar inclusion guidelines](https://scholar.google.com/intl/en/scholar/inclusion.html#indexing).
 
+## Providing the full text
+
+For a version licensed for sharing, store the unmodified file at `papers/<slug>/paper.pdf` alongside the generated abstract. Set `pdf_version`, `pdf_date` and `pdf_license` together in its record. The template uses the Creative Commons 4.0 license slug and emits a same-directory `citation_pdf_url`. Preserve the original `publication` date. The stable PDF URL should always serve the version named on the page.
+
+For the three hosted preprints, `_data/references/<slug>.json` contains the complete bibliography in paper order. Each entry has authors, year, title, source and an optional URL. Match the actual references against the versioned arXiv HTML and the cited entries in the source bibliography. Skip unused BibTeX entries. On revision, update the PDF, version details and reference list together, then compare the rendered bibliography with that version.
+
 ## Update checklist
 
 1. Verify current roles, dates, and programme status before editing biography or experience.

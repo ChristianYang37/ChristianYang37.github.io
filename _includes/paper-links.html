@@ -1,11 +1,18 @@
 <div class="publication-links">
   {% if include.paper.proceedings %}<a href="{{ include.paper.proceedings | escape }}">Proceedings</a>{% endif %}
   {% if include.paper.arxiv %}
-    <a href="https://arxiv.org/abs/{{ include.paper.arxiv }}">arXiv{% if include.detail %} {{ include.paper.arxiv }}{% endif %}</a>
-    <a href="https://arxiv.org/pdf/{{ include.paper.arxiv }}">{% if include.paper.proceedings %}arXiv {% endif %}PDF</a>
+    {% unless include.detail and include.paper.pdf_version %}
+      <a href="https://arxiv.org/abs/{{ include.paper.arxiv }}">arXiv{% if include.detail %} {{ include.paper.arxiv }}{% endif %}</a>
+    {% endunless %}
+    {% if include.paper.pdf_version %}
+      <a href="{{ include.paper.url | append: 'paper.pdf' | relative_url }}" type="application/pdf">PDF ({{ include.paper.pdf_version }})</a>
+    {% else %}
+      <a href="https://arxiv.org/pdf/{{ include.paper.arxiv }}">{% if include.paper.proceedings %}arXiv {% endif %}PDF</a>
+    {% endif %}
   {% endif %}
   {% if include.paper.openreview %}<a href="https://openreview.net/forum?id={{ include.paper.openreview }}">OpenReview</a>{% endif %}
   {% if include.paper.external %}<a href="{{ include.paper.external | escape }}">Coauthor’s page</a>{% endif %}
   {% if include.paper.code %}<a href="{{ include.paper.code | escape }}">Code</a>{% endif %}
   {% if include.detail %}<a href="#bibtex">BibTeX</a>{% endif %}
+  {% if include.detail and site.data.references[include.paper.slug] %}<a href="#references">References</a>{% endif %}
 </div>

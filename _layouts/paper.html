@@ -16,6 +16,10 @@
   {% endfor %}
   <meta name="citation_publication_date" content="{{ page.publication }}">
   <meta name="citation_abstract_html_url" content="{{ page.url | absolute_url }}">
+  {% if page.pdf_version %}
+  <meta name="citation_pdf_url" content="{{ page.url | append: 'paper.pdf' | absolute_url }}">
+  <link rel="alternate" type="application/pdf" href="{{ page.url | append: 'paper.pdf' | relative_url }}">
+  {% endif %}
   {% if page.conference %}<meta name="citation_conference_title" content="{{ page.conference | escape }}">{% endif %}
   {% if page.volume %}<meta name="citation_volume" content="{{ page.volume }}">{% endif %}
   {% if page.issue %}<meta name="citation_issue" content="{{ page.issue }}">{% endif %}
@@ -34,16 +38,41 @@
     <article>
       <header>
         <div class="publication-venue">{{ page.venue | escape }}{% if page.accepted %} · Accepted{% endif %}</div>
-        <h1>{{ page.title | escape }}</h1>
-        <p>{% include paper-authors.html paper=page %}</p>
+        <h1 id="paper-title">{{ page.title | escape }}</h1>
+        <p class="citation_author">{% include paper-authors.html paper=page %}</p>
+        {% if page.pdf_version %}
+        <p class="paper-note">
+          <a href="https://arxiv.org/abs/{{ page.arxiv }}{{ page.pdf_version }}">arXiv:{{ page.arxiv }}{{ page.pdf_version }}</a>
+          · {{ page.pdf_date | date: "%B %-d, %Y" }}
+        </p>
+        {% endif %}
         {% if page.equal %}<p class="paper-note">* Equal contribution, in alphabetical order</p>{% endif %}
         {% include paper-links.html paper=page detail=true %}
       </header>
       <h2>Abstract</h2>
       <p class="paper-abstract">{{ page.abstract | escape }}</p>
-      {% if page.submitted %}<p class="paper-note">First submitted to arXiv on {{ page.submitted | date: "%B %-d, %Y" }}.</p>{% endif %}
+      {% if page.submitted and page.pdf_version != "v1" %}<p class="paper-note">First submitted to arXiv on {{ page.submitted | date: "%B %-d, %Y" }}.</p>{% endif %}
+      {% if page.pdf_version %}
+      <p class="paper-note">The <a href="https://arxiv.org/pdf/{{ page.arxiv }}{{ page.pdf_version }}">arXiv PDF</a> is unchanged. The bibliography was reformatted for this page.
+        Both are shared under
+        <a rel="license" href="https://creativecommons.org/licenses/{{ page.pdf_license }}/4.0/">CC {{ page.pdf_license | upcase }} 4.0</a>.</p>
+      {% endif %}
       <h2 id="bibtex">BibTeX</h2>
       <pre><code>{% include paper-bibtex.html %}</code></pre>
+      {% assign references = site.data.references[page.slug] %}
+      {% if references %}
+      <h2 id="references">References</h2>
+      <ol class="paper-references">
+        {% for ref in references %}
+        <li id="ref-{{ forloop.index }}">
+          {{ ref.authors | escape }} ({{ ref.year }}).
+          {% if ref.url %}<a href="{{ ref.url | escape }}">{{ ref.title | escape }}</a>{% else %}{{ ref.title | escape }}{% endif %}
+          {{ ref.source | escape }}
+        </li>
+        {% endfor %}
+      </ol>
+      <a class="paper-note" href="#paper-title">Back to title ↑</a>
+      {% endif %}
     </article>
   </main>
 </body>

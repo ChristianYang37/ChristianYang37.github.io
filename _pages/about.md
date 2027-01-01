@@ -198,4 +198,4 @@ Reviewer for NeurIPS 2026 (main conference and workshop), AAAI (2026–2027), IC
   <a class="profile-button profile-button--primary" href="mailto:christiannyang37@gmail.com">christiannyang37 [at] gmail [dot] com</a>
 </section>
 
-<p class="last-updated">Last updated: December 22, 2026.</p>
+<p class="last-updated">Last updated: January 1, 2027.</p>
